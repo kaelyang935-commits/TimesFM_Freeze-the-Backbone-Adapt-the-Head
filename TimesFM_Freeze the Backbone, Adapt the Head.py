@@ -10,12 +10,12 @@ Original file is located at
 print("🔧 Starting installation of necessary packages...")
 
 # Install TimesFM (Google's Time Series Foundation Model)
-!pip install timesfm -q
+# !pip install timesfm -q
 
 # Install other necessary packages
-!pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118 -q
-!pip install numpy pandas scikit-learn matplotlib seaborn -q
-!pip install tqdm -q
+# !pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118 -q
+# !pip install numpy pandas scikit-learn matplotlib seaborn -q
+# !pip install tqdm -q
 
 # Check GPU
 import torch
@@ -31,13 +31,13 @@ print("\n🎉 Environment setup complete!")
 print("🔧 Attempting to install TimesFM from source...")
 
 # Clone TimesFM repository
-!git clone https://github.com/google-research/timesfm.git
+# !git clone https://github.com/google-research/timesfm.git
 # %cd timesfm
 
 # Install core dependencies
-!pip install -e . --no-deps -q
-!pip install jax jaxlib -q
-!pip install utilsforecast einops -q
+# !pip install -e . --no-deps -q
+# !pip install jax jaxlib -q
+# !pip install utilsforecast einops -q
 
 print("\n✅ Checking if TimesFM is available...")
 try:
@@ -49,7 +49,7 @@ except Exception as e:
     print("📌 Will use alternative: Transformer-based time series model")
     HAS_TIMESFM = False
 
-# %cd /content
+# %cd .
 print(f"\nFinal Plan: {'Using TimesFM' if HAS_TIMESFM else 'Using Custom Transformer'}")
 
 print("📥 Cloning SMD dataset from GitHub...")
@@ -58,12 +58,12 @@ from pathlib import Path
 import os
 
 # Create data directory
-data_dir = Path('/content/data')
+data_dir = Path('./data')
 data_dir.mkdir(exist_ok=True)
 
 # Clone entire OmniAnomaly repository
 print("Cloning entire OmniAnomaly repository...")
-!cd /content/data && git clone https://github.com/NetManAIOps/OmniAnomaly.git
+# !cd /content/data && git clone https://github.com/NetManAIOps/OmniAnomaly.git
 
 # Check ServerMachineDataset directory
 omni_path = data_dir / 'OmniAnomaly' / 'ServerMachineDataset'
@@ -104,8 +104,8 @@ if omni_path.exists():
     else:
         print("\n⚠️ train directory empty, Git LFS might be needed")
         print("Installing Git LFS and pulling data...")
-        !git lfs install
-        !cd /content/data/OmniAnomaly && git lfs pull
+        # !git lfs install
+        # !cd /content/data/OmniAnomaly && git lfs pull
 
         # Re-copying
         if smd_target.exists():
@@ -242,7 +242,7 @@ print("\n" + "="*60)
 print("🧪 Test Data Loader")
 print("="*60)
 
-smd_path = Path('/content/data/SMD')
+smd_path = Path('./data/SMD')
 
 # Use all 28 machines
 train_dir = smd_path / 'train'
@@ -298,8 +298,8 @@ import sys
 import os
 
 # Add correct path
-sys.path.insert(0, '/content/timesfm/src')
-sys.path.insert(0, '/content/timesfm/v1/src')
+sys.path.insert(0, './timesfm/src')
+sys.path.insert(0, './timesfm/v1/src')
 
 print("\n🔥 Using TimesFM V1 (Stable)...")
 
@@ -308,7 +308,7 @@ if 'timesfm' in sys.modules:
     del sys.modules['timesfm']
 
 # Import from v1
-sys.path.insert(0, '/content/timesfm/v1/src')
+sys.path.insert(0, './timesfm/v1/src')
 
 try:
     # This import automatically selects PyTorch or JAX version
@@ -760,7 +760,7 @@ if 'test_dataset' not in globals() or test_dataset is None:
         globals()['SMDDataset'] = SMDDataset
         print("  ✅ SMDDataset class defined")
 
-    smd_path = Path('/content/data/SMD')
+    smd_path = Path('./data/SMD')
     train_dir = smd_path / 'train'
     train_files = sorted(list(train_dir.glob("*.txt")))
     test_machines = [f.stem for f in train_files]
@@ -1118,8 +1118,8 @@ FN={fn:<5}  TN={tn:<5}
     axes[1, 2].axis('off')
 
     plt.tight_layout()
-    plt.savefig('/content/data/experiment1_baseline_results.png', dpi=150, bbox_inches='tight')
-    print(f"\n📊 Chart saved to: /content/data/experiment1_baseline_results.png")
+    plt.savefig('./data/experiment1_baseline_results.png', dpi=150, bbox_inches='tight')
+    print(f"\n📊 Chart saved to: ./data/experiment1_baseline_results.png")
     plt.show()
 
     print(f"\nStatus: ✅ SUCCESS - Baseline performance established")
@@ -2874,8 +2874,8 @@ axes[1, 1].text(0.1, 0.5, analysis_text, fontsize=10, family='monospace',
                 verticalalignment='center', bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
 
 plt.tight_layout()
-plt.savefig('/content/data/experiment3_adaptive_comparison.png', dpi=150, bbox_inches='tight')
-print(f"\n📊 Comparison chart saved to: /content/data/experiment3_adaptive_comparison.png")
+plt.savefig('./data/experiment3_adaptive_comparison.png', dpi=150, bbox_inches='tight')
+print(f"\n📊 Comparison chart saved to: ./data/experiment3_adaptive_comparison.png")
 plt.show()
 
 print(f"\nStatus: ✅ SUCCESS - True Adaptive Experiment Complete")
@@ -3619,8 +3619,8 @@ for bar, val in zip(bars, improvements):
                    fontsize=10, fontweight='bold')
 
 plt.tight_layout()
-plt.savefig('/content/data/experiment4_ablation_study.png', dpi=150, bbox_inches='tight')
-print(f"\n📊 Ablation chart saved to: /content/data/experiment4_ablation_study.png")
+plt.savefig('./data/experiment4_ablation_study.png', dpi=150, bbox_inches='tight')
+print(f"\n📊 Ablation chart saved to: ./data/experiment4_ablation_study.png")
 plt.show()
 
 # =====================================================================
@@ -3881,8 +3881,8 @@ plt.xticks(ratios_pct)
 plt.legend()
 
 plt.tight_layout()
-plt.savefig('/content/data/experiment5_sensitivity_analysis.png', dpi=150)
-print(f"📊 Sensitivity chart saved to: /content/data/experiment5_sensitivity_analysis.png")
+plt.savefig('./data/experiment5_sensitivity_analysis.png', dpi=150)
+print(f"📊 Sensitivity chart saved to: ./data/experiment5_sensitivity_analysis.png")
 plt.show()
 
 # =====================================================================
@@ -4117,8 +4117,8 @@ plt.grid(True, alpha=0.3)
 plt.legend()
 
 plt.tight_layout()
-plt.savefig('/content/data/experiment6_lr_sensitivity.png', dpi=150)
-print(f"📊 LR Analysis Chart Saved to: /content/data/experiment6_lr_sensitivity.png")
+plt.savefig('./data/experiment6_lr_sensitivity.png', dpi=150)
+print(f"📊 LR Analysis Chart Saved to: ./data/experiment6_lr_sensitivity.png")
 plt.show()
 
 # =====================================================================
@@ -4428,8 +4428,8 @@ ax6.legend(loc="lower right")
 ax6.grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig('/content/data/experiment7_visualization.png', dpi=150)
-print(f"📊 Viz Analysis Chart Saved to: /content/data/experiment7_visualization.png")
+plt.savefig('./data/experiment7_visualization.png', dpi=150)
+print(f"📊 Viz Analysis Chart Saved to: ./data/experiment7_visualization.png")
 plt.show()
 
 print("\n[Exp 7 Conclusion]")
@@ -4865,14 +4865,14 @@ def experiment_9_sequential_drift():
         plt.legend()
         plt.grid(True, alpha=0.3)
 
-        save_path = '/content/data/experiment9_continual_learning.png'
+        save_path = './data/experiment9_continual_learning.png'
         # Ensure directory exists
         import os
-        if os.path.exists('/content/data'):
+        if os.path.exists('./data'):
             plt.savefig(save_path, dpi=150)
             print(f"📊 Continual Learning Chart Saved to: {save_path}")
         else:
-             print(f"⚠️ /content/data Directory not found, skipping chart save.")
+             print(f"⚠️ ./data Directory not found, skipping chart save.")
         plt.show()
     except Exception as e:
         print(f"⚠️ Could not generate chart: {e}")

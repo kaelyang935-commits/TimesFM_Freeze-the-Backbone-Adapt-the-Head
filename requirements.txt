@@ -1,0 +1,15 @@
+timesfm
+torch>=2.0.0
+torchvision
+torchaudio
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+tqdm
+jax
+jaxlib
+utilsforecast
+einops
+
